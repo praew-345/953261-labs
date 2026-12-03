@@ -47,4 +47,5 @@ export const WEATHER_URL =
 
 export async function getWeather() {
   // TODO Task 8
+  return await getJSON(WEATHER_URL);
 }
