@@ -18,34 +18,35 @@ async function brew(drink) {
 
 // ---------- Bug 1: JSON is text ----------
 function countItems(text) {
-  return JSON.parse(text).length;
+  return text.length;
 }
 
 // ---------- Bug 2: a Promise is not the value ----------
 async function getPrice(id) {
-  const item = await findItemSlow(id);
+  const item = findItemSlow(id);
   return item.price;
 }
 
 // ---------- Bug 3: .then without return (Q6 again) ----------
-async function drinkName(drink) {
-  const order = await brew(drink);
-  return order.drink.toUpperCase();
+function drinkName(drink) {
+  return brew(drink).then((order) => {
+    order.drink.toUpperCase();
+  });
 }
 
 // ---------- Bug 4: no plan for errors ----------
 async function safeBrew(drink) {
-  try {
-    const order = await brew(drink);
-    return `${order.drink} is ready`;
-  } catch (err) {
-    return `Sorry, ${drink} is not available`;
-  }
+  const order = await brew(drink);
+  return `${order.drink} is ready`;
 }
 
 // ---------- Bug 5: one at a time ----------
 async function brewAll(drinks) {
-  return Promise.all(drinks.map((drink) => brew(drink)));
+  const orders = [];
+  for (const drink of drinks) {
+    orders.push(await brew(drink));
+  }
+  return orders;
 }
 
 // ---------- checks (do not edit) ----------
