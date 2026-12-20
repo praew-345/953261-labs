@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Name** | _your full name_ |
-| **Nickname** | _your nickname_ |
-| **Student ID** | _6xxxxxxxx_ |
+| **Name** | Pitchayatida Pianchana |
+| **Nickname** | Praew |
+| **Student ID** | 692115032 |
 | **Section** | 701 |
 
 ## How to run
@@ -22,7 +22,14 @@ npm start        # http://localhost:3000   (stop with Ctrl + C)
 | Request | Answer |
 |---|---|
 | `GET /api/shop` | 200, the shop |
-| _add one row for each of your routes_ | |
+| `GET /api/hello` | 200, `{ message: "Sawasdee from Kad Café" }` |
+| `GET /api/menu` | 200, all 9 menu items |
+| `GET /api/menu?category=drink` | 200, only menu items in that category |
+| `GET /api/menu/:id` | 200, one menu item (404 `{ error: "..." }` if not found) |
+| `POST /api/orders` | 201, the created order (400 `{ error: "..." }` if invalid `itemId` or `qty`) |
+| `GET /api/orders` | 200, all orders (empty array `[]` at the start) |
+| `DELETE /api/orders/:id` | 204, no body (404 `{ error: "..." }` if not found) |
+| `Any other /api/*` | 404, `{ error: "No route ..." }` |
 
 ## Screenshot
 
@@ -32,8 +39,8 @@ _Order two items on your page and take a screenshot: save it as `screenshot.png`
 
 ## What I learned today
 
-_Write 2–3 sentences in your own words: what is the difference between 400 and 404? Why are your orders gone after a restart?_
+`400 Bad Request` means the client sent invalid data while `404 Not Found` means the route or resource does not exist.
 
 ## AI-use statement
 
-_Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
+I used Gemini to debug the warm-up bugs, review `app.js` (Tasks 1–8). I tested and verified the code myself using `npm test`.
